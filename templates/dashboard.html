@@ -1,0 +1,47 @@
+<!-- <h1>Dashboard Stock</h1>
+
+<p>Total produits : {{ total_products }}</p>
+<p>Total stock : {{ total_stock }}</p>
+<p>Valeur totale : {{ total_value }}</p>
+
+<a href="/">Retour</a> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Stock</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background: #f4f4f4;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Dashboard Stock</h1>
+
+<div class="card">
+    <h3>Total produits : {{ total_products }}</h3>
+</div>
+
+<div class="card">
+    <h3>Total stock : {{ total_stock }}</h3>
+</div>
+
+<div class="card">
+    <h3>Valeur totale : {{ total_value }}</h3>
+</div>
+
+<a href="/">Retour</a>
+
+</body>
+</html>

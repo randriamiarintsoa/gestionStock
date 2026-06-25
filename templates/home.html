@@ -1,0 +1,105 @@
+ {% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion de Stock</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Gestion de Stock</h1>
+
+    <a href="/add/" class="btn btn-add">Ajouter Produit</a>
+
+    <table class="product-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Produit</th>
+                <th>Quantité</th>
+                <th>Prix</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.quantity }}</td>
+                <td>{{ p.price }} Ar</td>
+                <td>
+                    <a href="/update/{{ p.id }}/" class="btn btn-edit">
+                        Modifier
+                    </a>
+                
+                <button class="btn btn-delete"
+                    data-id="{{ p.id }}"
+                    data-name="{{ p.name }}"
+                        onclick="confirmDelete(this)">
+                    Supprimer
+                </button>
+                    
+                   
+                    <a href="/export-pdf/" class="btn btn-add">
+                        Exporter PDF
+                    </a>
+                    <a href="{% url 'export_pdf' %}" class="btn-pdf">
+                        📄 Exporter PDF
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Aucun produit trouvé.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+     <!-- Modal de suppression -->
+        <div id="deleteModal" class="modal">
+            <div class="modal-content">
+                <h3>Confirmation</h3>
+
+                <p id="deleteMessage"></p>
+
+                <div class="modal-buttons">
+                    <button class="btn-cancel" onclick="closeModal()">
+                        Annuler
+                    </button>
+
+                    <a id="confirmDeleteBtn" href="#">
+                        <button class="btn-confirm">
+                            Supprimer
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <script>
+            function confirmDelete(btn) {
+                const id = btn.dataset.id;
+                const name = btn.dataset.name;
+            
+                document.getElementById("deleteMessage").innerHTML =
+                    "Voulez-vous vraiment supprimer <strong>" + name + "</strong> ?";
+            
+                document.getElementById("confirmDeleteBtn").href =
+                    "/delete/" + id + "/";
+            
+                document.getElementById("deleteModal").style.display = "block";
+            }
+            
+            function closeModal() {
+                document.getElementById("deleteModal").style.display = "none";
+            }
+        </script>   
+    </div>
+</body>
+</html>
